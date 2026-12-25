@@ -14,6 +14,7 @@ const config = {
 let spy: sinon.SinonSpy;
 let clock: sinon.SinonFakeTimers;
 
+// tests share one setItem spy and fake clock, so they must run serially
 test.beforeEach(() => {
     spy = sinon.spy(memoryStorage, 'setItem')
     clock = sinon.useFakeTimers()
@@ -24,8 +25,7 @@ test.afterEach(() => {
     clock.restore()
 });
 
-// @NOTE these tests broke when updating sinon
-test.skip('it updates changed state', t => {
+test.serial('it updates changed state', t => {
     const { update } = createPersistoid(config)
     update({ a: 1 })
     clock.tick(1);
@@ -36,7 +36,7 @@ test.skip('it updates changed state', t => {
     t.true(spy.withArgs('persist:persist-reducer-test', '{"a":"2"}').calledOnce);
 })
 
-test.skip('it does not update unchanged state', t => {
+test.serial('it does not update unchanged state', t => {
     const { update } = createPersistoid(config)
     update({ a: undefined, b: 1 })
     clock.tick(1);
@@ -47,7 +47,7 @@ test.skip('it does not update unchanged state', t => {
     t.true(spy.withArgs('persist:persist-reducer-test', '{"b":"1"}').calledOnce);
 })
 
-test.skip('it updates removed keys', t => {
+test.serial('it updates removed keys', t => {
     const { update } = createPersistoid(config)
     update({ a: undefined, b: 1 })
     clock.tick(1);
@@ -56,4 +56,15 @@ test.skip('it updates removed keys', t => {
     t.true(spy.calledTwice);
     t.true(spy.withArgs('persist:persist-reducer-test', '{"b":"1"}').calledOnce);
     t.true(spy.withArgs('persist:persist-reducer-test', '{}').calledOnce);
+})
+
+test.serial('it uses a custom serialize function', t => {
+    const { update } = createPersistoid({
+        key: 'custom-serialize-test',
+        storage: memoryStorage,
+        serialize: (x: unknown) => `custom:${JSON.stringify(x)}`
+    })
+    update({ a: 1 })
+    clock.tick(1);
+    t.true(spy.calledOnceWithExactly('persist:custom-serialize-test', 'custom:{"a":"custom:1"}'));
 })

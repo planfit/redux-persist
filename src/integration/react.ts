@@ -64,7 +64,7 @@ export class PersistGate extends PureComponent<Props, State> {
     if (isBootstrapped) {
       if (this.props.onBeforeLift) {
         logToNative('calling onBeforeLift')
-        Promise.resolve(this.props.onBeforeLift())
+        new Promise<void>(resolve => resolve(this.props.onBeforeLift!()))
           .then(() => {
             logToNative('onBeforeLift completed')
             this.setState({ bootstrapped: true })
