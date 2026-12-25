@@ -37,3 +37,16 @@ test('persistedReducer calls register and rehydrate after PERSIST', async (t) =>
   t.is(register.callCount, 1)
   t.is(rehydrate.callCount, 1)
 })
+
+test('persistedReducer rehydrates immediately when storage is empty', async (t) => {
+  const persistedReducer = persistReducer(
+    { key: 'empty-storage-test', storage: createMemoryStorage(), timeout: 100 },
+    reducer
+  )
+  const register = sinon.spy()
+  const args = await new Promise<any[]>(resolve => {
+    persistedReducer({}, { type: PERSIST, register, rehydrate: (...a: any[]) => resolve(a) })
+  })
+  // err is set only when rehydration was triggered by the timeout
+  t.deepEqual(args, ['empty-storage-test', undefined, undefined])
+})
