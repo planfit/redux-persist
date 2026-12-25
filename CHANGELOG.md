@@ -14,7 +14,7 @@ Thanks to [@smellman](https://github.com/smellman) for the TypeScript updates.
 
 ### Changed
 - Move from Flow to TypeScript
-- Move from TravisCI to GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml))
+- Move from TravisCI to GitHub Actions
 - Version updates for some dependencies
 
 ### Removed
