@@ -1,14 +1,14 @@
 # Redux Persist
 Persist and rehydrate a redux store.
 
-[![build status](https://img.shields.io/travis/rt2zz/redux-persist/master.svg?style=flat-square)](https://travis-ci.org/rt2zz/redux-persist) [![npm version](https://img.shields.io/npm/v/redux-persist.svg?style=flat-square)](https://www.npmjs.com/package/redux-persist) [![npm downloads](https://img.shields.io/npm/dm/redux-persist.svg?style=flat-square)](https://www.npmjs.com/package/redux-persist)
+[![npm version](https://img.shields.io/npm/v/redux-persist.svg?style=flat-square)](https://www.npmjs.com/package/redux-persist) [![npm downloads](https://img.shields.io/npm/dm/redux-persist.svg?style=flat-square)](https://www.npmjs.com/package/redux-persist)
 
 ## October 15th, 2021 - Move to TypeScript (Thanks [@smellman](https://github.com/smellman))
 
 As part of the work to upgrade the infrastructure used to build redux-persist, we're moving from Flow to TypeScript.
 
 - Move from Flow to TypeScript
-- Move from TravisCI to GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml))
+- Move from TravisCI to GitHub Actions
 - Version updates for some dependencies
 
 ## September 22nd, 2021 - Under New Management
